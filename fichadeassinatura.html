@@ -1,7 +1,20 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
+<head>
+<!-- REDIRECIONA PARA AGENDAMENTO - NÃO MEXER NO RESTO -->
+<script>
+try{
+  var veio = sessionStorage.getItem('preta-veio-agendamento');
+  var ref = document.referrer || '';
+  if(veio !== 'true' && ref.indexOf('agendamento.html') === -1){
+    window.location.replace('agendamento.html');
+  }
+}catch(e){
+  window.location.replace('agendamento.html');
+}
+</script>
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0a0a0a" id="meta-theme-color">
 <script>!function(){try{var t=localStorage.getItem('preta-theme');if(!t){localStorage.setItem('preta-theme','dark');t='dark'}if(t==='light'){document.documentElement.setAttribute('data-theme','light')}else{document.documentElement.removeAttribute('data-theme')}}catch(e){}}();</script>

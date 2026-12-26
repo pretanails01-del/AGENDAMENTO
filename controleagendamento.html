@@ -3,276 +3,316 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a0a0a" id="meta-theme-color">
-<script>!function(){try{var t=localStorage.getItem('preta-theme');if(!t){localStorage.setItem('preta-theme','dark');t='dark'}if(t==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.getElementById('meta-theme-color');if(m)m.setAttribute('content','#FFFAFC')}else{document.documentElement.setAttribute('data-theme','dark');document.documentElement.removeAttribute('data-theme');var m2=document.getElementById('meta-theme-color');if(m2)m2.setAttribute('content','#0a0a0a')}}catch(e){}}();</script>
-<link rel="stylesheet" href="theme.css">
-<!-- SEO OCULTO - 51 PALAVRAS CHAVE -->
-<title>Painel ADM - Preta Nails | Agendamento Unhas Gel Fibra Sabrina Lemos</title>
-<meta name="description" content="Painel Administrativo Preta Nails. Gerencie agendamentos de alongamento de unhas em gel, fibra, manutenção, nail art. Controle biossegurança e clientes.">
-<meta name="keywords" content="painel adm preta nails, agendamento de unhas, planilha agendamento, alongamento de unhas, unhas em gel, unhas de fibra, manutenção de unhas, nail designer, manicure, nail art, unhas decoradas, biossegurança, controle de clientes, sabrina lemos, preta nails adm, sistema de agendamento, gestão de salão, beleza, estética de unhas, cutilagem, esmaltação em gel, fibra de vidro, spa das mãos, atendimento vip">
+<meta name="theme-color" content="#0a0a0a">
 <meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Painel ADM - Preta Nails</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-:root { 
-  --primary: #C13584; 
-  --primary-dark: #a02c6e; 
-  --bg: #0a0a0a; 
-  --card: rgba(255,255,255,0.04); 
-  --text:#fff;
-  --border:rgba(193,53,132,0.25);
-}
-[data-theme="light"]{
-  --bg:#FFFAFC;
-  --card:#FFFFFF;
-  --text:#1D1D1F;
-  --border:rgba(193,53,132,0.16)
-}
-* { margin:0; padding:0; box-sizing:border-box; }
-body { 
-  font-family: 'Inter', sans-serif; 
-  background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
-  color: var(--text); 
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow-x:hidden;
-  position:relative;
-  padding:20px;
-}
-[data-theme="light"] body{background:linear-gradient(180deg,#FFFAFC 0%,#FFFFFF 100%);color:#1D1D1F}
-.theme-btn{position:fixed !important;top:14px;right:14px;left:auto !important;z-index:10000;transform:none !important}
-[data-theme="light"] .nails-bg{opacity:0.03}
-.nails-bg {
-  position: fixed;
-  top:0; left:0;
-  width:100%; height:100%;
-  z-index:-1;
-  opacity:0.06;
-  pointer-events:none;
-}
-.nail {
-  position:absolute;
-  width:70px; height:140px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  border-radius: 35px 35px 50% 50%;
-  box-shadow: 0 0 30px rgba(193,53,132,0.2);
-  animation: float 20s infinite ease-in-out;
-}
-@keyframes float {
- 0%,100% { transform: translateY(0) rotate(0deg); }
- 50% { transform: translateY(-50px) rotate(8deg); }
-}
-.header { text-align:center; padding: 0 0 25px 0; }
-.logo { 
-  width:120px; 
-  height:120px; 
-  border-radius:50%; 
-  border:3px solid var(--primary); 
-  margin-bottom:16px; 
-  object-fit:cover;
-  box-shadow: 0 0 30px rgba(193,53,132,0.4);
-}
-h1 { 
-  font-family: 'Playfair Display', serif; 
-  font-size: clamp(28px, 5vw, 38px); 
-  font-weight: 900;
-  color: var(--text);
-  letter-spacing:1px;
-}
-[data-theme="light"] h1{color:#1D1D1F}
-h1 span { color:var(--primary); }
-.slogan { font-size: 12px; letter-spacing: 3px; opacity: 0.7; font-weight: 600; margin-top: 5px; }
-h2 { 
-  text-align:center; 
-  color:var(--primary); 
-  margin:20px 0 15px 0; 
-  font-family: 'Playfair Display', serif; 
-  font-size: clamp(22px, 4vw, 26px);
-}
-.btn-adm { 
-  display:flex; 
-  align-items:center; 
-  justify-content:center; 
-  gap:12px; 
-  width:100%; 
-  margin:16px 0; 
-  padding: 18px 30px; 
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); 
-  color:#fff; 
-  border-radius:50px; 
-  font-weight:800; 
-  border: none; 
-  cursor:pointer; 
-  text-decoration:none; 
-  font-size:16px; 
-  transition: all 0.3s; 
-  box-shadow: 0 10px 30px rgba(193,53,132,0.4);
-  position:relative;
-  overflow:hidden;
-}
-.btn-adm::after { 
-  content: ''; 
-  position: absolute; 
-  top: 0; 
-  left: -100%; 
-  width: 50%; 
-  height: 100%; 
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); 
-  animation: glitter 2.5s infinite; 
-}
-@keyframes glitter { 0% { left: -100%; } 100% { left: 200%; } }
-.btn-adm:hover { 
-  transform: translateY(-3px); 
-  box-shadow: 0 15px 40px rgba(193,53,132,0.6);
-}
-.btn-secundario { 
-  background: rgba(255,255,255,0.06); 
-  border: 1px solid rgba(193,53,132,0.3);
-  backdrop-filter: blur(10px);
-}
-[data-theme="light"] .btn-secundario{background:#FFFFFF;border-color:var(--border);color:#1D1D1F;box-shadow:0 8px 20px rgba(0,0,0,.06)}
-.login-box { 
-  width:100%; 
-  max-width:500px; 
-  padding:40px 30px; 
-  background: var(--card); 
-  border: 1px solid var(--border); 
-  border-radius:25px; 
-  backdrop-filter: blur(20px);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-  animation: slideUp 0.6s ease;
-}
-[data-theme="light"] .login-box{background:#FFFFFF;box-shadow:0 20px 60px rgba(0,0,0,.08)}
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.login-box p { text-align:center; color:#ccc; margin-bottom:25px; font-size:14px; font-weight:600; letter-spacing:0.5px; }
-[data-theme="light"] .login-box p{color:rgba(29,29,31,.65)}
-.login-box input { 
-  width:100%; 
-  padding:14px 16px; 
-  margin:18px 0; 
-  background: rgba(0,0,0,0.3); 
-  border:2px solid rgba(255,255,255,0.1); 
-  border-radius:12px; 
-  color:#fff; 
-  font-size:15px; 
-  font-family: 'Inter', sans-serif;
-  outline:none;
-  transition:0.3s;
-}
-[data-theme="light"] .login-box input{background:#FFFAFC;border-color:var(--border);color:#1D1D1F}
-.login-box input::placeholder { color: rgba(255,255,255,0.4); }
-[data-theme="light"] .login-box input::placeholder{color:rgba(29,29,31,.4)}
-.login-box input:focus { 
-  border-color: var(--primary); 
-  box-shadow: 0 0 0 4px rgba(193, 53, 132, 0.15); 
-  background: rgba(0,0,0,0.5); 
-}
-[data-theme="light"] .login-box input:focus{background:#fff}
-.erro { 
-  background: rgba(244,67,54,0.1); 
-  border-left: 4px solid #F44336; 
-  color: #ff8a80; 
-  padding: 15px; 
-  border-radius: 8px; 
-  margin:15px 0; 
-  font-size: 14px; 
-  font-weight: 600;
-  display:none;
-}
-#tela-painel { display:none; width:100%; max-width:900px; animation: slideUp 0.6s ease; }
-.info-box { 
-  background: var(--card); 
-  border:1px solid var(--border); 
-  border-radius:20px; 
-  padding:30px; 
-  margin:25px 0; 
-  text-align:center;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 15px 50px rgba(0,0,0,0.6);
-}
-[data-theme="light"] .info-box{background:#fff;box-shadow:0 15px 50px rgba(0,0,0,.06)}
-.info-box i { font-size:45px; color:var(--primary); margin-bottom:15px; }
-.info-box h3 { font-family: 'Playfair Display', serif; color:var(--primary); margin-bottom:10px; font-size:22px; }
-.info-box p { opacity:0.9; line-height:1.7; }
-@media (max-width: 768px) {
-  .login-box { padding:30px 20px; }
-  .btn-adm { padding:16px 24px; font-size:15px; }
-  .logo { width:100px; height:100px; }
-  .info-box { padding:25px 20px; }
-}
-/* TRAVA ANTI-BRANCO AUTOMÁTICO - GARANTE DARK COMO PADRÃO */
-html:not([data-theme="light"]) body {
-  background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%) !important;
-  color: #fff !important;
-}
+:root{--primary:#FF2D92;--dark:#D6006E;--card:#121212;--border:rgba(255,45,146,.3);--muted:#aaa}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:radial-gradient(900px 500px at 50% -100px,rgba(255,45,146,.2),transparent 60%),#080808;color:#fff;min-height:100vh;padding:44px 18px 70px}
+.wrap{max-width:900px;margin:0 auto}.header{text-align:center;margin-bottom:28px}
+.logo{width:110px;height:110px;border-radius:50%;border:3px solid var(--primary);box-shadow:0 0 35px rgba(255,45,146,.5);object-fit:cover;margin-bottom:16px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(30px,6vw,44px);color:var(--primary);font-weight:900}h1 span{color:#fff;font-weight:400}
+.slogan{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-top:6px;text-transform:uppercase}
+h2{font-family:'Playfair Display',serif;color:var(--primary);text-align:center;font-size:28px;margin:10px 0 6px}
+.sub{text-align:center;color:var(--muted);font-size:13px;font-weight:600;margin-bottom:24px}
+.login-box{max-width:480px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:26px;padding:34px 28px}
+.login-box input,.busca{width:100%;padding:16px;border-radius:14px;border:1px solid rgba(255,45,146,.4);background:#1A1A1A;color:#fff;font-size:16px;font-weight:700;font-family:'Inter',sans-serif;outline:none;margin:10px 0 14px}
+.erro{display:none;background:rgba(255,45,92,.14);border:1px solid rgba(255,45,92,.5);color:#FF8FA8;padding:12px;border-radius:12px;text-align:center;font-weight:700;font-size:13px;margin-bottom:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 24px;background:linear-gradient(135deg,var(--primary),var(--dark));color:#fff;border-radius:50px;font-weight:900;border:none;cursor:pointer;text-decoration:none;font-size:15px;font-family:'Inter',sans-serif;margin:10px 0}
+.btn-sec{background:#1A1A1A;border:1px solid var(--border);color:#ddd}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 10px;text-align:center}
+.stat b{display:block;font-family:'Playfair Display',serif;font-size:34px;color:var(--primary)}
+.stat span{font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.abas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.abas button{padding:14px 6px;border-radius:50px;border:1px solid rgba(255,45,146,.4);background:#161616;color:#bbb;font-weight:900;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px}
+.abas button.ativa{background:linear-gradient(135deg,var(--primary),var(--dark));color:#fff;border-color:transparent}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filtros button{padding:10px 18px;border-radius:50px;border:1px solid rgba(255,45,146,.4);background:#161616;color:#ccc;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif}
+.filtros button.ativo{background:var(--primary);color:#fff;border-color:transparent}
+.grupo-titulo{font-family:'Playfair Display',serif;color:var(--primary);font-size:20px;margin:24px 0 12px}
+.cliente{background:var(--card);border:1px solid rgba(255,255,255,.09);border-left:4px solid var(--primary);border-radius:18px;padding:18px;margin-bottom:12px}
+.cliente-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cliente .nome{font-weight:900;font-size:18px;line-height:1.25}
+.hora-tag{background:rgba(255,45,146,.14);border:1px solid rgba(255,45,146,.45);color:#FF7AB8;font-weight:900;font-size:13px;padding:8px 13px;border-radius:50px;white-space:nowrap}
+.servico{color:#eee;font-weight:700;font-size:14px;line-height:1.55;margin-top:10px}
+.telefone{color:var(--muted);font-weight:600;font-size:13px;margin-top:4px}
+.botoes{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:16px}
+.zap-btn{display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,var(--primary),var(--dark));color:#fff;font-weight:900;font-size:14px;padding:14px 18px;border-radius:50px;text-decoration:none;box-shadow:0 6px 20px rgba(255,45,146,.35)}
+.cancelar{border:1px solid rgba(255,255,255,.18);background:#1A1A1A;color:#bbb;font-weight:800;font-size:13px;padding:14px 18px;border-radius:50px;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap}
+.cancelar:disabled{opacity:.5;cursor:wait}
+.vazio{text-align:center;color:var(--muted);font-weight:700;padding:36px 16px;background:var(--card);border:1px dashed var(--border);border-radius:18px;line-height:1.7}
+.linha-dia{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:8px;font-weight:700;background:var(--card)}
+.linha-dia small{display:block;color:#999;margin-top:2px}
+.linha-dia button{border-radius:50px;padding:10px 16px;font-weight:900;cursor:pointer;background:#222;color:#fff;border:1px solid rgba(255,45,146,.4);font-family:'Inter',sans-serif;white-space:nowrap}
+.linha-dia button.travado{background:linear-gradient(135deg,var(--primary),var(--dark));border-color:transparent}
+.btn-semana{width:100%;margin:16px 0 10px;padding:13px;border-radius:50px;border:1px dashed var(--primary);background:rgba(255,45,146,.07);color:#FF7AB8;font-weight:900;cursor:pointer;font-family:'Inter',sans-serif}
+select{width:100%;padding:16px;border-radius:14px;border:1px solid rgba(255,45,146,.4);background:#1A1A1A;color:#fff;font-size:16px;font-weight:700;font-family:'Inter',sans-serif;margin-bottom:14px}
+.oculto{display:none!important}
+@media(max-width:640px){.stats{gap:8px}.stat b{font-size:26px}.abas button{font-size:12px}.botoes{grid-template-columns:1fr}.cancelar{width:100%}}
 </style>
 </head>
 <body>
-<button class="theme-btn" id="themeBtn" aria-label="Alternar tema"><i class="fas fa-sun" id="themeIcon"></i></button>
-<div class="nails-bg" id="nailsBg"></div>
-  <div id="tela-login">
-    <div class="login-box">
-      <div class="header">
-        <img src="https://dl.dropboxusercontent.com/scl/fi/2adgfyuqpswr3czjicxcn/1783884486775_image_1783884486051.jpg?rlkey=96of3dejqt5w0b9m68tvo39mb&dl=1" class="logo" alt="Preta Nails Painel Administrativo Sabrina Lemos">
-        <h1>PRETA<span>NAILS</span></h1>
-        <div class="slogan">BELEZA • CONFIANÇA • PODER</div>
-      </div>
-      <h2>🔒 Acesso Restrito</h2>
-      <p>Painel Administrativo Premium - Gestão de Agendamentos</p>
-      <input type="password" id="senha" placeholder="Digite a senha de acesso" onkeypress="if(event.key==='Enter')entrar()">
-      <div class="erro" id="erro">Senha incorreta! Tente novamente.</div>
-      <button onclick="entrar()" class="btn-adm"><i class="fa fa-fingerprint"></i> ENTRAR NO PAINEL</button>
-    </div>
-  </div>
-  <div id="tela-painel">
-    <div class="header">
-      <img src="https://dl.dropboxusercontent.com/scl/fi/2adgfyuqpswr3czjicxcn/1783884486775_image_1783884486051.jpg?rlkey=96of3dejqt5w0b9m68tvo39mb&dl=1" class="logo" alt="Preta Nails Central de Agendamentos">
-      <h1>PRETA<span>NAILS</span></h1>
-      <div class="slogan">BELEZA • CONFIANÇA • PODER</div>
-    </div>
-    <h2>📊 Central de Agendamentos</h2>
-    <div class="info-box">
-      <i class="fa fa-file-excel"></i>
-      <h3>Planilha Oficial</h3>
-      <p>Todos os agendamentos de alongamento de unhas em gel e fibra ficam salvos aqui. Edite, adicione e exclua direto na planilha do Google. Controle total de clientes VIP.</p>
-    </div>
-    <a href="https://docs.google.com/spreadsheets/d/16eYPJ4z-MR-iAiVmxCXWPsYQamuSbMeN5Jv3A2MUzAA/edit?usp=drivesdk" target="_blank" class="btn-adm">
-      <i class="fa fa-table"></i> ABRIR PLANILHA PARA EDITAR
-    </a>
-    <button onclick="location.reload()" class="btn-adm btn-secundario"><i class="fa fa-rotate"></i> SAIR DO PAINEL</button>
-    <a href="agendamento.html" class="btn-adm btn-secundario"><i class="fa fa-arrow-left"></i> VOLTAR AO SITE</a>
-  </div>
+<div class="wrap">
+<div class="header">
+<img src="https://dl.dropboxusercontent.com/scl/fi/2adgfyuqpswr3czjicxcn/1783884486775_image_1783884486051.jpg?rlkey=96of3dejqt5w0b9m68tvo39mb&dl=1" class="logo" alt="Preta Nails">
+<h1>PRETA<span>NAILS</span></h1><div class="slogan">Beleza • Confiança • Poder</div>
+</div>
+<div id="telaLogin"><div class="login-box">
+<h2>Acesso Restrito</h2><p class="sub">Painel da Dona • Gestão de Agendamentos</p>
+<div class="erro" id="erro">Senha incorreta. Tenta de novo.</div>
+<input type="password" id="senha" placeholder="Digite sua senha" autocomplete="off">
+<button class="btn" id="btnEntrar"><i class="fas fa-lock-open"></i> Entrar no painel</button>
+<a href="agendamento.html" class="btn btn-sec"><i class="fas fa-arrow-left"></i> Voltar ao agendamento</a>
+</div></div>
+<div id="telaPainel" class="oculto">
+<h2>Central de Agendamentos</h2><p class="sub" id="atualizadoEm">Carregando clientes...</p>
+<div class="stats">
+<div class="stat"><b id="statHoje">-</b><span>Hoje</span></div>
+<div class="stat"><b id="statAmanha">-</b><span>Amanhã</span></div>
+<div class="stat"><b id="statTotal">-</b><span>Próximos 60 dias</span></div>
+</div>
+<div class="abas">
+<button id="abaClientes" class="ativa">Clientes</button>
+<button id="abaDias">Travar dias</button>
+<button id="abaHorarios">Travar horários</button>
+</div>
+<div id="blocoClientes">
+<input class="busca" id="busca" type="text" placeholder="Buscar pelo nome da cliente...">
+<div class="filtros">
+<button data-filtro="hoje">Hoje</button>
+<button data-filtro="amanha">Amanhã</button>
+<button data-filtro="todos" class="ativo">Todos</button>
+</div>
+<div id="listaClientes"><div class="vazio">Carregando...</div></div>
+</div>
+<div id="blocoDias" class="oculto"><div id="painelLista"></div></div>
+<div id="blocoHorarios" class="oculto">
+<select id="painelDiaHorario"></select>
+<div id="painelListaHorarios"></div>
+</div>
+<a href="https://docs.google.com/spreadsheets/d/16eYPJ4z-MR-iAiVmxCXWPsYQamuSbMeN5Jv3A2MUzAA/edit?usp=drivesdk" target="_blank" class="btn"><i class="fas fa-table"></i> Abrir planilha oficial</a>
+<button class="btn btn-sec" id="btnAtualizar"><i class="fas fa-rotate"></i> Atualizar clientes</button>
+<a href="agendamento.html" class="btn btn-sec"><i class="fas fa-arrow-left"></i> Voltar ao agendamento</a>
+<button class="btn btn-sec" id="btnSair"><i class="fas fa-right-from-bracket"></i> Sair do painel</button>
+</div>
+</div>
 <script>
-function createNails() {
-  const container = document.getElementById('nailsBg');
-  for(let i=0; i<6; i++) {
-    const nail = document.createElement('div');
-    nail.className = 'nail';
-    nail.style.left = Math.random() * 100 + '%';
-    nail.style.top = Math.random() * 100 + '%';
-    nail.style.animationDelay = Math.random() * 10 + 's';
-    container.appendChild(nail);
-  }
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbxX7ltfZZlpP8nZ6YdmNuCWqKEg2_ROj_FxzV0lXuEACAM5QmuD6ct6x_CdhCB47ko/exec";
+const SENHA_PAINEL="72591324Beh@";
+const SITE="https://pretanail.com.br";
+const HORARIOS=["07:00 às 09:00","09:00 às 11:00","11:00 às 13:00","13:00 às 15:00","15:00 às 17:00"];
+const NOMES_DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+let agendamentos=[],diasTravados=[],horariosTravados=[],filtroAtual='todos';
+try{diasTravados=JSON.parse(localStorage.getItem('preta-dias-travados')||'[]')}catch(e){}
+try{horariosTravados=JSON.parse(localStorage.getItem('preta-horarios-travados')||'[]')}catch(e){}
+function limpar(t){return String(t||'').trim().replace(/\s+/g,' ')}
+function chaveData(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
+function proximosDias(){const a=new Date(),h=new Date(a.getFullYear(),a.getMonth(),a.getDate()),dias=[];for(let i=0;i<60;i++)dias.push(new Date(h.getFullYear(),h.getMonth(),h.getDate()+i));return dias}
+function dataDoAgendamento(o){const m=String(o.dia||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);if(!m)return null;return new Date(Number(m[3]),Number(m[2])-1,Number(m[1]))}
+function nomeCliente(o){return limpar(o.nome||o.cliente||o.name||o.nomeCliente||'')||'Cliente'}
+function nomeBonito(o){return nomeCliente(o).toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase()})}
+function primeiroNome(o){return nomeBonito(o).split(' ')[0]}
+function telefoneCliente(o){return String(o.telefone||o.whatsapp||o.celular||o.phone||'').replace(/\D/g,'')}
+function telefoneBonito(o){const t=telefoneCliente(o).replace(/^55/,'');if(t.length===11)return '('+t.slice(0,2)+') '+t.slice(2,7)+'-'+t.slice(7);if(t.length===10)return '('+t.slice(0,2)+') '+t.slice(2,6)+'-'+t.slice(6);return t}
+function servicoCliente(o){return limpar(o.servico||o.procedimento||o.tipo||'')}
+function escapar(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function linkWhatsApp(o){
+  const tel=telefoneCliente(o);
+  const d=dataDoAgendamento(o);
+  const diaTexto=d?(NOMES_DIAS[d.getDay()].toLowerCase()+(d.getDay()>=1&&d.getDay()<=5?'-feira':'')+', '+chaveData(d)):o.dia;
+  const horaInicio=String(o.hora||'').match(/\d{2}:\d{2}/);
+  const servico=servicoCliente(o);
+  const msg=
+    'Oi, '+primeiroNome(o)+'! 💖 Tudo bem?\n\n'+
+    'Aqui é a *Sabrina Lemos*, da *Preta Nails* 💅✨\n'+
+    'Vi que seu agendamento foi confirmado no site para *'+diaTexto+'*, às *'+(horaInicio?horaInicio[0]:o.hora)+'*'+(servico?' — '+servico:'')+'.\n\n'+
+    'Agradecemos pelo carinho e pela confiança! 🥰\n'+
+    'Gostaríamos de confirmar sua presença: é só responder *SIM* aqui pra eu deixar tudo prontinho pra você, tá? 💗\n\n'+
+    'Se tiver qualquer imprevisto, me avisa por aqui mesmo. 🤍\n'+
+    'Te espero! ✨\n\n'+
+    SITE;
+  return 'https://wa.me/'+(tel.length<=11?'55':'')+tel+'?text='+encodeURIComponent(msg);
 }
-createNails();
-const SENHA_CORRETA = "72591324Beh@";
 function entrar(){
-  if(document.getElementById('senha').value === SENHA_CORRETA){
-    document.getElementById('tela-login').style.display = 'none';
-    document.getElementById('tela-painel').style.display = 'block';
-    document.getElementById('erro').style.display = 'none';
-  } else {
-    document.getElementById('erro').style.display = 'block';
+  if(document.getElementById('senha').value===SENHA_PAINEL){
+    document.getElementById('senha').value='';
+    mostrarPainel();
+  }else{
+    document.getElementById('erro').style.display='block';
   }
 }
+function mostrarPainel(){
+  document.getElementById('telaLogin').classList.add('oculto');
+  document.getElementById('telaPainel').classList.remove('oculto');
+  carregar();
+}
+function pedirSenha(){
+  document.getElementById('senha').value='';
+  document.getElementById('erro').style.display='none';
+  document.getElementById('telaPainel').classList.add('oculto');
+  document.getElementById('telaLogin').classList.remove('oculto');
+}
+document.getElementById('btnEntrar').onclick=entrar;
+document.getElementById('senha').addEventListener('keydown',function(e){if(e.key==='Enter')entrar()});
+document.getElementById('btnSair').onclick=pedirSenha;
+document.getElementById('btnAtualizar').onclick=carregar;
+sessionStorage.removeItem('preta-adm');
+pedirSenha();
+window.addEventListener('pageshow',function(e){if(e.persisted)pedirSenha()});
+async function carregar(){
+  document.getElementById('listaClientes').innerHTML='<div class="vazio">Carregando clientes...</div>';
+  try{
+    const r=await fetch(WEB_APP_URL+'?action=getHorarios&senha='+encodeURIComponent(SENHA_PAINEL)+'&_='+Date.now());
+    const res=await r.json();
+    if(res.status!=='ok')throw new Error(res.msg);
+    agendamentos=(res.agendamentos||[]).slice();
+    agendamentos.sort(function(a,b){
+      const da=dataDoAgendamento(a),db=dataDoAgendamento(b);
+      if(da&&db&&da.getTime()!==db.getTime())return da-db;
+      return String(a.hora).localeCompare(String(b.hora));
+    });
+    if(Array.isArray(res.bloqueios))diasTravados=res.bloqueios.map(limpar);
+    if(Array.isArray(res.bloqueiosHorarios))horariosTravados=res.bloqueiosHorarios.map(limpar);
+    document.getElementById('atualizadoEm').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    montarStats();montarClientes();montarPainelDias();montarPainelHorarios();
+  }catch(e){
+    document.getElementById('listaClientes').innerHTML='<div class="vazio">Erro ao carregar.<br>Confere a internet e toca em Atualizar.</div>';
+  }
+}
+async function cancelarAgendamento(indice,btn){
+  const a=agendamentos[indice];
+  if(!a)return;
+  if(!confirm('Cancelar '+nomeBonito(a)+'\n'+a.dia+' às '+a.hora+'?\n\nIsso apaga da planilha e libera o horário.'))return;
+  btn.disabled=true;btn.textContent='Cancelando...';
+  try{
+    const r=await fetch(WEB_APP_URL,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({
+        action:'cancelarAgendamento',
+        senha:SENHA_PAINEL,
+        id:a.id||'',
+        nome:nomeCliente(a),
+        whatsapp:telefoneCliente(a),
+        dia:a.dia,
+        hora:a.hora
+      })
+    });
+    const j=await r.json();
+    if(j.status!=='ok')throw new Error(j.msg||'Não apagou.');
+    agendamentos.splice(indice,1);
+    montarStats();montarClientes();
+    alert('Cancelado. Horário liberado.');
+  }catch(e){
+    btn.disabled=false;btn.textContent='Cancelar';
+    alert('Não cancelou: '+e.message);
+  }
+}
+function contarNoDia(n){
+  const alvo=new Date();alvo.setDate(alvo.getDate()+n);
+  const chave=chaveData(alvo);
+  return agendamentos.filter(function(o){return String(o.dia).indexOf(chave)!==-1}).length;
+}
+function montarStats(){
+  document.getElementById('statHoje').textContent=contarNoDia(0);
+  document.getElementById('statAmanha').textContent=contarNoDia(1);
+  const hoje=new Date();hoje.setHours(0,0,0,0);
+  document.getElementById('statTotal').textContent=agendamentos.filter(function(o){const d=dataDoAgendamento(o);return d&&d>=hoje}).length;
+}
+function montarClientes(){
+  const busca=limpar(document.getElementById('busca').value).toLowerCase();
+  const hoje=new Date();hoje.setHours(0,0,0,0);
+  const amanha=new Date(hoje);amanha.setDate(amanha.getDate()+1);
+  const lista=agendamentos.filter(function(o){
+    const d=dataDoAgendamento(o);
+    if(!d||d<hoje)return false;
+    if(filtroAtual==='hoje'&&d.getTime()!==hoje.getTime())return false;
+    if(filtroAtual==='amanha'&&d.getTime()!==amanha.getTime())return false;
+    if(busca&&nomeCliente(o).toLowerCase().indexOf(busca)===-1)return false;
+    return true;
+  });
+  const caixa=document.getElementById('listaClientes');
+  if(!lista.length){caixa.innerHTML='<div class="vazio">Nenhuma cliente aqui ainda.<br>Quando agendarem, aparece neste painel.</div>';return}
+  let html='',grupoAtual='';
+  lista.forEach(function(o){
+    const indice=agendamentos.indexOf(o);
+    const d=dataDoAgendamento(o);
+    let titulo=NOMES_DIAS[d.getDay()]+' • '+chaveData(d);
+    if(d.getTime()===hoje.getTime())titulo='Hoje • '+titulo;
+    if(d.getTime()===amanha.getTime())titulo='Amanhã • '+titulo;
+    if(titulo!==grupoAtual){grupoAtual=titulo;html+='<div class="grupo-titulo">'+titulo+'</div>'}
+    const tel=telefoneCliente(o),servico=servicoCliente(o);
+    html+='<div class="cliente">';
+    html+='<div class="cliente-topo"><div class="nome">'+escapar(nomeBonito(o))+'</div><div class="hora-tag">'+escapar(o.hora)+'</div></div>';
+    if(servico)html+='<div class="servico">💅 '+escapar(servico)+'</div>';
+    if(tel)html+='<div class="telefone">'+escapar(telefoneBonito(o))+'</div>';
+    html+='<div class="botoes">';
+    if(tel)html+='<a class="zap-btn" target="_blank" href="'+linkWhatsApp(o)+'"><i class="fab fa-whatsapp"></i> Confirmar no WhatsApp</a>';
+    html+='<button class="cancelar" onclick="cancelarAgendamento('+indice+',this)">Cancelar</button>';
+    html+='</div></div>';
+  });
+  caixa.innerHTML=html;
+}
+document.getElementById('busca').addEventListener('input',montarClientes);
+document.querySelectorAll('[data-filtro]').forEach(function(b){
+  b.onclick=function(){
+    filtroAtual=b.dataset.filtro;
+    document.querySelectorAll('[data-filtro]').forEach(function(x){x.classList.remove('ativo')});
+    b.classList.add('ativo');montarClientes();
+  };
+});
+function enviarBloqueio(action,campo,lista){
+  const body={};body.action=action;body.senha=SENHA_PAINEL;body[campo]=lista;
+  fetch(WEB_APP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).catch(function(){});
+}
+function salvarDias(){localStorage.setItem('preta-dias-travados',JSON.stringify(diasTravados));enviarBloqueio('bloquearDias','bloqueios',diasTravados);montarPainelDias()}
+function salvarHorarios(){localStorage.setItem('preta-horarios-travados',JSON.stringify(horariosTravados));enviarBloqueio('bloquearHorarios','bloqueiosHorarios',horariosTravados);montarPainelHorarios()}
+function travarSemana(base){
+  const ds=(base.getDay()+6)%7,seg=new Date(base.getFullYear(),base.getMonth(),base.getDate()-ds);
+  for(let i=0;i<7;i++){const fmt=chaveData(new Date(seg.getFullYear(),seg.getMonth(),seg.getDate()+i));if(!diasTravados.includes(fmt))diasTravados.push(fmt)}
+  salvarDias();
+}
+function montarPainelDias(){
+  const lista=document.getElementById('painelLista');lista.innerHTML='';let semanaAtual='';
+  proximosDias().forEach(function(data){
+    const fmt=chaveData(data),ds=(data.getDay()+6)%7,seg=new Date(data.getFullYear(),data.getMonth(),data.getDate()-ds),chaveSemana=chaveData(seg);
+    if(chaveSemana!==semanaAtual){semanaAtual=chaveSemana;const b=document.createElement('button');b.className='btn-semana';b.textContent='Travar semana de '+chaveSemana;b.onclick=function(){travarSemana(data)};lista.appendChild(b)}
+    const travado=diasTravados.includes(fmt),linha=document.createElement('div');linha.className='linha-dia';
+    linha.innerHTML='<div>'+NOMES_DIAS[data.getDay()]+'<small>'+fmt+'</small></div>';
+    const btn=document.createElement('button');btn.textContent=travado?'Travado':'Travar';if(travado)btn.className='travado';
+    btn.onclick=function(){diasTravados=travado?diasTravados.filter(function(d){return d!==fmt}):diasTravados.concat(fmt);salvarDias()};
+    linha.appendChild(btn);lista.appendChild(linha);
+  });
+}
+function montarPainelHorarios(){
+  const select=document.getElementById('painelDiaHorario'),atual=select.value;select.innerHTML='';
+  proximosDias().forEach(function(data){const op=document.createElement('option');op.value=NOMES_DIAS[data.getDay()]+' - '+chaveData(data);op.textContent=op.value;select.appendChild(op)});
+  if(atual)select.value=atual;
+  const lista=document.getElementById('painelListaHorarios');lista.innerHTML='';
+  HORARIOS.forEach(function(hora){
+    const chave=select.value+'|'+hora,travado=horariosTravados.includes(chave),linha=document.createElement('div');linha.className='linha-dia';
+    linha.innerHTML='<div>'+hora+'</div>';
+    const btn=document.createElement('button');btn.textContent=travado?'Travado':'Travar';if(travado)btn.className='travado';
+    btn.onclick=function(){horariosTravados=travado?horariosTravados.filter(function(x){return x!==chave}):horariosTravados.concat(chave);salvarHorarios()};
+    linha.appendChild(btn);lista.appendChild(linha);
+  });
+}
+document.getElementById('painelDiaHorario').addEventListener('change',montarPainelHorarios);
+const abas=[['abaClientes','blocoClientes'],['abaDias','blocoDias'],['abaHorarios','blocoHorarios']];
+abas.forEach(function(par){
+  document.getElementById(par[0]).onclick=function(){
+    abas.forEach(function(p){
+      document.getElementById(p[0]).classList.toggle('ativa',p[0]===par[0]);
+      document.getElementById(p[1]).classList.toggle('oculto',p[1]!==par[1]);
+    });
+  };
+});
 </script>
-<script src="theme.js"></script>
-  <!-- ==================== BLOQUEIO V12.3 - MODO CLIENTE INVISÍVEL ==================== -->
+<!-- ==================== BLOQUEIO V12.3 - MODO CLIENTE INVISÍVEL ==================== -->
 <script>
 (function() {
   "use strict";

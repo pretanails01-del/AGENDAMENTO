@@ -113,6 +113,8 @@ function limpar(t){return String(t||'').trim().replace(/\s+/g,' ')}
 function chaveData(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
 function proximosDias(){const a=new Date(),h=new Date(a.getFullYear(),a.getMonth(),a.getDate()),dias=[];for(let i=0;i<60;i++)dias.push(new Date(h.getFullYear(),h.getMonth(),h.getDate()+i));return dias}
 function dataDoAgendamento(o){const m=String(o.dia||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);if(!m)return null;return new Date(Number(m[3]),Number(m[2])-1,Number(m[1]))}
+function diasAte(o){const d=dataDoAgendamento(o);if(!d)return 0;const hoje=new Date();hoje.setHours(0,0,0,0);return Math.round((d-hoje)/86400000)}
+function ehLembreteLeve(o){return diasAte(o)>2}
 function nomeCliente(o){return limpar(o.nome||o.cliente||o.name||o.nomeCliente||'')||'Cliente'}
 function nomeBonito(o){return nomeCliente(o).toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase()})}
 function primeiroNome(o){return nomeBonito(o).split(' ')[0]}
@@ -125,16 +127,28 @@ function linkWhatsApp(o){
   const d=dataDoAgendamento(o);
   const diaTexto=d?(NOMES_DIAS[d.getDay()].toLowerCase()+(d.getDay()>=1&&d.getDay()<=5?'-feira':'')+', '+chaveData(d)):o.dia;
   const horaInicio=String(o.hora||'').match(/\d{2}:\d{2}/);
+  const hora=horaInicio?horaInicio[0]:o.hora;
   const servico=servicoCliente(o);
-  const msg=
+  let msg;
+  if(ehLembreteLeve(o)){
+    msg=
     'Oi, '+primeiroNome(o)+'! 💖 Tudo bem?\n\n'+
     'Aqui é a *Sabrina Lemos*, da *Preta Nails* 💅✨\n'+
-    'Vi que seu agendamento foi confirmado no site para *'+diaTexto+'*, às *'+(horaInicio?horaInicio[0]:o.hora)+'*'+(servico?' — '+servico:'')+'.\n\n'+
+    'Passando só pra te lembrar com carinho que seu horário tá guardadinho pra você: *'+diaTexto+'*, às *'+hora+'*'+(servico?' — '+servico:'')+'.\n\n'+
+    'Já tô preparando tudo pra você sair daqui se sentindo ainda mais linda. 🥰✨\n\n'+
+    'Não precisa responder agora, tá? Perto do dia eu te chamo pra confirmar. 💗\n'+
+    'Se surgir qualquer imprevisto, me avisa por aqui mesmo. 🤍\n\n'+
+    'Te espero! ✨\n\n'+SITE;
+  }else{
+    msg=
+    'Oi, '+primeiroNome(o)+'! 💖 Tudo bem?\n\n'+
+    'Aqui é a *Sabrina Lemos*, da *Preta Nails* 💅✨\n'+
+    'Vi que seu agendamento foi confirmado no site para *'+diaTexto+'*, às *'+hora+'*'+(servico?' — '+servico:'')+'.\n\n'+
     'Agradecemos pelo carinho e pela confiança! 🥰\n'+
     'Gostaríamos de confirmar sua presença: é só responder *SIM* aqui pra eu deixar tudo prontinho pra você, tá? 💗\n\n'+
     'Se tiver qualquer imprevisto, me avisa por aqui mesmo. 🤍\n'+
-    'Te espero! ✨\n\n'+
-    SITE;
+    'Te espero! ✨\n\n'+SITE;
+  }
   return 'https://wa.me/'+(tel.length<=11?'55':'')+tel+'?text='+encodeURIComponent(msg);
 }
 function entrar(){
@@ -192,15 +206,7 @@ async function cancelarAgendamento(indice,btn){
     const r=await fetch(WEB_APP_URL,{
       method:'POST',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({
-        action:'cancelarAgendamento',
-        senha:SENHA_PAINEL,
-        id:a.id||'',
-        nome:nomeCliente(a),
-        whatsapp:telefoneCliente(a),
-        dia:a.dia,
-        hora:a.hora
-      })
+      body:JSON.stringify({action:'cancelarAgendamento',senha:SENHA_PAINEL,id:a.id||'',nome:nomeCliente(a),whatsapp:telefoneCliente(a),dia:a.dia,hora:a.hora})
     });
     const j=await r.json();
     if(j.status!=='ok')throw new Error(j.msg||'Não apagou.');
@@ -245,13 +251,13 @@ function montarClientes(){
     if(d.getTime()===hoje.getTime())titulo='Hoje • '+titulo;
     if(d.getTime()===amanha.getTime())titulo='Amanhã • '+titulo;
     if(titulo!==grupoAtual){grupoAtual=titulo;html+='<div class="grupo-titulo">'+titulo+'</div>'}
-    const tel=telefoneCliente(o),servico=servicoCliente(o);
+    const tel=telefoneCliente(o),servico=servicoCliente(o),leve=ehLembreteLeve(o);
     html+='<div class="cliente">';
     html+='<div class="cliente-topo"><div class="nome">'+escapar(nomeBonito(o))+'</div><div class="hora-tag">'+escapar(o.hora)+'</div></div>';
     if(servico)html+='<div class="servico">💅 '+escapar(servico)+'</div>';
     if(tel)html+='<div class="telefone">'+escapar(telefoneBonito(o))+'</div>';
     html+='<div class="botoes">';
-    if(tel)html+='<a class="zap-btn" target="_blank" href="'+linkWhatsApp(o)+'"><i class="fab fa-whatsapp"></i> Confirmar no WhatsApp</a>';
+    if(tel)html+='<a class="zap-btn" target="_blank" href="'+linkWhatsApp(o)+'"><i class="fab fa-whatsapp"></i> '+(leve?'Lembrete leve':'Confirmar no WhatsApp')+'</a>';
     html+='<button class="cancelar" onclick="cancelarAgendamento('+indice+',this)">Cancelar</button>';
     html+='</div></div>';
   });
@@ -316,7 +322,7 @@ abas.forEach(function(par){
 <script>
 (function() {
   "use strict";
-  const SENHA_ADMIN = "preta2026"; 
+  const SENHA_ADMIN = "preta2026";
   const isGoogleBot = /googlebot|google-inspection|adsbot-google|mediapartners-google|apis-google|chrome-lighthouse|gtmetrix|lighthouse|bingbot|yandex|duckduckbot/i.test(navigator.userAgent);
   const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.protocol === "file:";
   const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
@@ -339,7 +345,7 @@ abas.forEach(function(par){
           </div>
           <h3 style="font-size:18px;margin-bottom:12px;color:#202124;">Acesso avançado detectado</h3>
           <p style="font-size:15px;line-height:1.6;color:#3C4043;margin-bottom:20px;">
-            Por segurança, detectamos uma tentativa de acesso ao código-fonte da <strong>Preta Nails</strong>. 
+            Por segurança, detectamos uma tentativa de acesso ao código-fonte da <strong>Preta Nails</strong>.
             Para proteger nossos produtos e dados, o acesso foi bloqueado.
           </p>
           <p style="font-size:14px;line-height:1.6;color:#5F6368;margin-bottom:25px;">
@@ -367,7 +373,7 @@ abas.forEach(function(par){
     if (e.ctrlKey && e.shiftKey && key === 'R') return true;
     if (['TAB','ENTER',' ','BACKSPACE','ARROWUP','ARROWDOWN','ARROWLEFT','ARROWRIGHT','DELETE'].includes(key)) return true;
     if (key === 'F5' || code === 116 || key === 'F6' || code === 117) return true;
-    if (key === 'F12' || code === 123 || 
+    if (key === 'F12' || code === 123 ||
         (key.startsWith('F') && /^F([1-4]|7|8|9|10|11|12)$/.test(key)) ||
         (e.ctrlKey && ['U','S','P','I','J','K','E','Q','H'].includes(key)) ||
         (e.ctrlKey && e.shiftKey && ['I','J','C','K','M','E','D'].includes(key)) ||

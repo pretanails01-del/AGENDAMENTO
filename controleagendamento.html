@@ -218,7 +218,6 @@ async function cancelarAgendamento(indice,btn){
   const a=agendamentos[indice];
   if(!a)return;
   if(!confirm('Cancelar '+nomeBonito(a)+'\n'+a.dia+' às '+a.hora+'?\n\nIsso apaga da planilha, libera o horário e abre o WhatsApp com a mensagem de cancelamento pronta.'))return;
-  const janelaWhats=telefoneCliente(a)?window.open('','_blank'):null;
   btn.disabled=true;btn.textContent='Cancelando...';
   try{
     const r=await fetch(WEB_APP_URL,{
@@ -229,12 +228,15 @@ async function cancelarAgendamento(indice,btn){
     const j=await r.json();
     if(j.status!=='ok')throw new Error(j.msg||'Não apagou.');
     const link=linkCancelamento(a);
+    const temTel=!!telefoneCliente(a);
     agendamentos.splice(indice,1);
     montarStats();montarClientes();
-    if(janelaWhats)janelaWhats.location.href=link;
-    alert('Cancelado. Horário liberado.'+(telefoneCliente(a)?'\nWhatsApp aberto com a mensagem pronta, é só enviar.':''));
+    if(temTel){
+      window.location.href=link;
+    }else{
+      alert('Cancelado. Horário liberado.');
+    }
   }catch(e){
-    if(janelaWhats)janelaWhats.close();
     btn.disabled=false;btn.textContent='Cancelar';
     alert('Não cancelou: '+e.message);
   }

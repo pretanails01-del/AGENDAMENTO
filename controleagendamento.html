@@ -134,7 +134,7 @@ function linkWhatsApp(o){
     msg=
     'Oi, '+primeiroNome(o)+'! 💖 Tudo bem?\n\n'+
     'Aqui é a *Sabrina Lemos*, da *Preta Nails* 💅✨\n'+
-    'Passando só pra te lembrar com carinho que seu horário tá guardadinho pra você: *'+diaTexto+'*, às *'+hora+'*'+(servico?' — '+servico:'')+'.\n\n'+
+    'Passando só pra te lembrar com carinho que seu horário tá guardadinho pra você: *'+diaTexto+'*, às *'+hora+'*'+(servico?' - '+servico:'')+'.\n\n'+
     'Já tô preparando tudo pra você sair daqui se sentindo ainda mais linda. 🥰✨\n\n'+
     'Não precisa responder agora, tá? Perto do dia eu te chamo pra confirmar. 💗\n'+
     'Se surgir qualquer imprevisto, me avisa por aqui mesmo. 🤍\n\n'+
@@ -143,12 +143,29 @@ function linkWhatsApp(o){
     msg=
     'Oi, '+primeiroNome(o)+'! 💖 Tudo bem?\n\n'+
     'Aqui é a *Sabrina Lemos*, da *Preta Nails* 💅✨\n'+
-    'Vi que seu agendamento foi confirmado no site para *'+diaTexto+'*, às *'+hora+'*'+(servico?' — '+servico:'')+'.\n\n'+
+    'Vi que seu agendamento foi confirmado no site para *'+diaTexto+'*, às *'+hora+'*'+(servico?' - '+servico:'')+'.\n\n'+
     'Agradecemos pelo carinho e pela confiança! 🥰\n'+
     'Gostaríamos de confirmar sua presença: é só responder *SIM* aqui pra eu deixar tudo prontinho pra você, tá? 💗\n\n'+
     'Se tiver qualquer imprevisto, me avisa por aqui mesmo. 🤍\n'+
     'Te espero! ✨\n\n'+SITE;
   }
+  return 'https://wa.me/'+(tel.length<=11?'55':'')+tel+'?text='+encodeURIComponent(msg);
+}
+function linkCancelamento(o){
+  const tel=telefoneCliente(o);
+  const d=dataDoAgendamento(o);
+  const diaTexto=d?(NOMES_DIAS[d.getDay()].toLowerCase()+(d.getDay()>=1&&d.getDay()<=5?'-feira':'')+', '+chaveData(d)):o.dia;
+  const horaInicio=String(o.hora||'').match(/\d{2}:\d{2}/);
+  const hora=horaInicio?horaInicio[0]:o.hora;
+  const servico=servicoCliente(o);
+  const msg=
+  'Oi, '+primeiroNome(o)+'! 💖 Tudo bem?\n\n'+
+  'Aqui é a *Sabrina Lemos*, da *Preta Nails* 💅✨\n'+
+  'Passando pra te avisar que seu agendamento de *'+diaTexto+'*, às *'+hora+'*'+(servico?' - '+servico:'')+', foi *cancelado*, tá? 🤍\n\n'+
+  'Muito obrigada pelo carinho e pela confiança! 🥰\n'+
+  'Quando quiser remarcar, vai ser um prazer te receber e deixar suas unhas ainda mais lindas. 💗✨\n\n'+
+  'É só escolher um novo horário por aqui:\n'+SITE+'\n\n'+
+  'Te espero! ✨';
   return 'https://wa.me/'+(tel.length<=11?'55':'')+tel+'?text='+encodeURIComponent(msg);
 }
 function entrar(){
@@ -200,7 +217,8 @@ async function carregar(){
 async function cancelarAgendamento(indice,btn){
   const a=agendamentos[indice];
   if(!a)return;
-  if(!confirm('Cancelar '+nomeBonito(a)+'\n'+a.dia+' às '+a.hora+'?\n\nIsso apaga da planilha e libera o horário.'))return;
+  if(!confirm('Cancelar '+nomeBonito(a)+'\n'+a.dia+' às '+a.hora+'?\n\nIsso apaga da planilha, libera o horário e abre o WhatsApp com a mensagem de cancelamento pronta.'))return;
+  const janelaWhats=telefoneCliente(a)?window.open('','_blank'):null;
   btn.disabled=true;btn.textContent='Cancelando...';
   try{
     const r=await fetch(WEB_APP_URL,{
@@ -210,10 +228,13 @@ async function cancelarAgendamento(indice,btn){
     });
     const j=await r.json();
     if(j.status!=='ok')throw new Error(j.msg||'Não apagou.');
+    const link=linkCancelamento(a);
     agendamentos.splice(indice,1);
     montarStats();montarClientes();
-    alert('Cancelado. Horário liberado.');
+    if(janelaWhats)janelaWhats.location.href=link;
+    alert('Cancelado. Horário liberado.'+(telefoneCliente(a)?'\nWhatsApp aberto com a mensagem pronta, é só enviar.':''));
   }catch(e){
+    if(janelaWhats)janelaWhats.close();
     btn.disabled=false;btn.textContent='Cancelar';
     alert('Não cancelou: '+e.message);
   }
